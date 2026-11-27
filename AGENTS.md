@@ -4,7 +4,8 @@
 **Project:** DSS301 — Data Science for Smart Agriculture — Mid-Term Project
 **Group 5:** Khon Sotheara · Khann Udomvirak · Chea Sela · Cheang Youpheng
 **Status:** **COMPLETE / FROZEN** — built, executed, verified, exported, pushed to GitHub.
-**Memory updated:** 20 Nov 2026.
+**Labs:** both DSS301 lab notebooks are finished for Group 5 and ready to submit — see §13.
+**Memory updated:** 27 Nov 2026.
 
 **The deliverables describe ONE site:** the instructor's field pin at 12.140874 N, 104.0848521 E
 (Damnak Trayeung, Phnum Kravanh, Pursat). No other site appears in any submitted file — that is
@@ -352,7 +353,43 @@ Only **two** sources feed the numbers: NASA POWER (weather) and the instructor's
 
 ---
 
-## 13. Change log
+## 13. Lab notebooks — Group 5 (added 27 Nov 2026)
+
+Two separate graded labs live in this folder. **Both say "group 5" but they use different block allocations** — that is correct, not a mistake.
+
+| Lab | Notebook | Group 5 blocks | Data file | Submit through |
+|---|---|---|---|---|
+| 19 Nov — data quality → defensible decision | `DSS301_Synthetic_Chili_Student_Lab.ipynb` | **S043–S052** (10 blocks, 7-group scheme) | `DSS301 — Synthetic Chili Farm Dataset — 72 Blocks.xlsx`, sheet `Block Records` | **Teams** |
+| Week 11 — features, yield, decision support | `DSS301_W11_Group05.ipynb` | **S033–S040** (8 blocks, 9-group scheme) | `DSS301_Week11_Chili_DB.csv` (`group` column) | **Canvas**, due **3 Dec 2026, 11:59 PM** |
+
+### 13.1 Canvas instructions (`Instrcution w11.png`)
+- 100 points, six sections: data quality 10 + feature engineering 20 + yield estimation 20 + relationship 20 + sensitivity 15 + decision support 15.
+- "Each group must analyze its assigned **eight** blocks" → confirms S033–S040.
+- **Filename `DSS301_W11_GroupXX.ipynb`**, include group number and member names; multiple submissions allowed.
+
+### 13.2 The group-numbering conflict, resolved
+`DSS301_Yield_Estimation.pdf` (the 27 Nov deck) shows **seven teams** with G5 = S043–S052. Canvas asks for eight blocks and the CSV is built on nine groups of eight, so **the CSV/Canvas allocation wins**. Everything else in the deck matches the notebook: `Y = N F R W M / 1000`, `mean_severity = affected/inspected × severity-among-affected`, the 100% baseline vs the deck's 90% retention test, and the exit ticket (0.80 kg at R=1 / 0.72 kg at R=0.9; 2 of 10 affected at 30% → 20% incidence, 6% severity).
+
+### 13.3 Results recorded in the notebooks
+**Lab 1 (S043–S052):** 10/10 blocks verified · **170/200 = 85.0%** weighted survival · 4 RED / 2 YELLOW / 4 GREEN (S047 sits exactly on 85.0%, so it is YELLOW) · only flag **S048 soil moisture 108%**, left unchanged and excluded from the chart (9/10 plotted) · moisture vs survival **r = −0.87** over 9 blocks · Z05 37–43% moisture → 70–80% survival against Z04 29–31% → 85–100%. The Part 8 report is auto-generated (cell 36) so the numbers cannot drift from the tables.
+
+**Lab 2 (S033–S040):** 0 invalid records · 0 missed visits · total **10.66 kg** (mean 1.33) · top **S038 2.156 kg** / bottom **S039 0.749 kg** (2.9×; 634 vs 220 fruits) · **r = 0.35 (n = 8)** · scenarios **13.40 / 9.59 / 6.58 kg** · S038 one-at-a-time: retention −11.1%, weight −12.5% (largest), marketable −11.8% · priorities **S039** and **S038** (highest estimate yet worst measured severity).
+
+### 13.4 What gets submitted
+1. **Canvas:** `DSS301_W11_Group05.ipynb` only.
+2. **Teams:** `DSS301_Synthetic_Chili_Student_Lab.ipynb` **plus** the Part 8 one-page report text and one labelled chart.
+3. The two `.html` files are reading copies, **not** submissions. The CSV, PDFs and midterm files are never part of these two lab submissions.
+
+### 13.5 Technical notes
+- Both notebooks have a dual-mode loader: the Colab upload is wrapped in `try/except ImportError`, so they also run locally from the folder files.
+- Execute with `nbclient` and `allow_errors=False`, then count `output_type == "error"`. The `jupyter` CLI is **not** on PATH — export HTML with `python -m nbconvert --to html`.
+- The console is **cp1252**: prefix `PYTHONIOENCODING=utf-8` for unicode output.
+- Lab rules stay intact: never overwrite recorded values, blank ≠ zero, thresholds are classroom-only, relationship ≠ causation, and no prediction model in the 19 Nov lab.
+- Signature order on both titles: Khon Sotheara, Cheang Youpheng, Chea Sela, Khann Udomvirak.
+
+---
+
+## 14. Change log
 
 - **2026-11-18** — this `AGENTS.md` created from the old session export; the 3.2 MB session dump was deleted.
 - **2026-11-18** — project folder renamed `IDK` → `Chili Midterm`.
@@ -364,3 +401,4 @@ Only **two** sources feed the numbers: NASA POWER (weather) and the instructor's
 - **2026-11-18** — `/export` fixed by `chmod u+w` on the parent folder; scratch files in `/tmp` cleaned up.
 - **2026-11-20** — **removed every reference to the earlier site**: the comparison section of the notebook deleted (33 cells now), sections renumbered, HTML re-exported; slide 2/3 wording changed; slide 10 rebuilt as a sensitivity slide; README figure table, script and `Data_Download_Links.html` repointed to this coordinate; this memory file rewritten the same way.
 - **2026-11-20** — the earlier site's local copies were also removed from the folder; only this site's files remain.
+- **2026-11-27** — both DSS301 lab notebooks completed for Group 5: 19 Nov lab (S043–S052, 4 answers + all-group table + auto-generated Part 8 report) and Week 11 lab (S033–S040, all six sections + exit ticket). Week 11 notebook renamed to the required `DSS301_W11_Group05.ipynb`; group number and members added to both titles; both executed with 0 errors and 3 charts, HTML copies exported. Group-numbering conflict with the 27 Nov deck recorded in §13.2. Session dump deleted.
