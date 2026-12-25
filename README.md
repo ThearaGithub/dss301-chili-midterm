@@ -13,6 +13,12 @@ Course: DSS301, RUPP Year 3. Transplants 04/07/2026, farm calendar to 02/12/2026
 > Presentation deck and a 4-speaker script are included: `DSS301_RedSky86_Pursat_Slides.pptx`
 > and `PRESENTATION_SCRIPT.md` (13 minutes, 13 slides, Q&A bank).
 
+## Site image
+
+![Farm reference point - satellite view](site_satellite_map.png)
+
+Satellite view of the lecturer's farm reference pin (12.140874 N, 104.0848521 E), at Damnak Trayeung village, Phnum Kravanh district, Pursat province. This is the same point used in the Midterm and in Stage 1. Esri World Imagery, zoom 17, downloaded 25 December 2026.
+
 ## Headline results
 
 | Item | Value |

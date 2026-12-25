@@ -24,6 +24,7 @@ __pycache__/
 # Duplicate export of the QA/QC workbook
 QA_QC-Management_DNTY-UKMAC*
 !banner.png
+!site_satellite_map.png
 
 # local python packages installed for deck scripting
 .pylibs/
